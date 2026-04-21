@@ -1,0 +1,41 @@
+{
+  "id": "PIPELINE-20260408-032",
+  "requirement": "零代码平台 - 用户管理模块优化：添加用户分组、角色权限管理、审计日志功能",
+  "current_stage": "deployment",
+  "stages": {
+    "requirement": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:42:13.565141",
+      "end_time": "2026-04-08T19:42:13.594945",
+      "output": "Requirement stage auto-completed (document exists)"
+    },
+    "design": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:42:13.701232",
+      "end_time": "2026-04-08T19:42:13.733535",
+      "output": "Design stage completed, team prepared: team-PIPELINE-20260408-032"
+    },
+    "development": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:42:13.812422",
+      "end_time": "2026-04-08T19:42:17.175686",
+      "output": "Full team launched for: 需求文档"
+    },
+    "testing": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:44:11.990548",
+      "end_time": "2026-04-08T19:46:27.923042",
+      "output": "Quality gate passed"
+    },
+    "deployment": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:48:16.261871",
+      "end_time": "2026-04-08T19:48:16.279795",
+      "output": "Deployment stage completed"
+    }
+  },
+  "created_at": "2026-04-08T19:42:07.392459",
+  "team": null,
+  "violations": [],
+  "test_results": null
+}

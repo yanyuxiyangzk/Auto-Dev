@@ -1,0 +1,41 @@
+{
+  "id": "PIPELINE-20260415-036",
+  "requirement": "Phase 2: 为 XReport 项目实现报表设计器核心功能 - Luckysheet 集成 + 模板 CRUD。需求：从 backend/xreport-web/src/main/java/com/xreport/controller/ReportTplController.java 的现有接口定义出发，实现报表模板管理的后端 API（创建/编辑/删除/查询报表模板），以及 Luckysheet 前端集成（报表设计器页面），参考项目文档 docs/PHASE_2_task.md",
+  "current_stage": "development",
+  "stages": {
+    "requirement": {
+      "status": "completed",
+      "start_time": "2026-04-15T20:56:24.888715",
+      "end_time": "2026-04-15T20:56:24.898544",
+      "output": "Requirement stage auto-completed (document exists)"
+    },
+    "design": {
+      "status": "completed",
+      "start_time": "2026-04-15T20:56:24.907387",
+      "end_time": "2026-04-15T20:56:24.917574",
+      "output": "Design stage completed, team prepared: team-PIPELINE-20260415-036"
+    },
+    "development": {
+      "status": "completed",
+      "start_time": "2026-04-15T20:56:24.926506",
+      "end_time": "2026-04-15T20:56:26.116858",
+      "output": "Full team launched for: 需求文档"
+    },
+    "testing": {
+      "status": "pending",
+      "start_time": null,
+      "end_time": null,
+      "output": ""
+    },
+    "deployment": {
+      "status": "pending",
+      "start_time": null,
+      "end_time": null,
+      "output": ""
+    }
+  },
+  "created_at": "2026-04-15T20:56:24.780167",
+  "team": null,
+  "violations": [],
+  "test_results": null
+}

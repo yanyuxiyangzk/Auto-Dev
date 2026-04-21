@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# Memory (runtime data - not versioned)
+memory/hot/
+memory/cold/
+memory/working/
+memory/archive/
+
+# Runtime state
+**/checkpoint.json
+**/pace-state.json
+**/stuck-state.json
+**/heartbeat-state.md
+
+# Team runtime configs (generated)
+tasks/team-*.json
+tasks/in_progress/
+tasks/completed/
+tasks/blocked/
+
+# Dashboard/runtime
+dashboard.html
+dashboard_server.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if any)
+node_modules/

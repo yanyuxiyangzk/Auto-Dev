@@ -1,0 +1,139 @@
+# GitHub Actions CI Template for Backend (Java/Maven) Projects
+# Auto-Dev Team - 质量门禁第二道防线
+#
+# 用法：将此文件复制到 .github/workflows/ci.yml
+# 或使用 auto-dev 工具自动生成
+#
+# 后端质量门禁：compile + test + security-scan
+
+name: CI - Backend Quality Gate
+
+on:
+  push:
+    branches: [master, main, develop]
+  pull_request:
+    branches: [master, main, develop]
+
+jobs:
+  # =============================================
+  # 编译 (Compile)
+  # =============================================
+  compile:
+    name: Compile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Compile
+        run: mvn clean compile -DskipTests
+
+  # =============================================
+  # 测试 (Tests)
+  # =============================================
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run tests
+        run: mvn test
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: target/surefire-reports/
+          retention-days: 7
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage
+          path: target/site/jacoco/
+          retention-days: 7
+
+  # =============================================
+  # 安全扫描 (Security Scan)
+  # =============================================
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Dependency analyze
+        run: mvn dependency:analyze -DfailOnWarning=true
+
+      - name: Dependency tree check
+        run: mvn dependency:tree
+
+  # =============================================
+  # 构建 (Build)
+  # =============================================
+  build:
+    name: Build Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build
+        run: mvn clean package -DskipTests
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: target/*.jar
+          retention-days: 7
+
+  # =============================================
+  # 全部通过后通知 (可选)
+  # =============================================
+  notify:
+    name: Notify Success
+    runs-on: ubuntu-latest
+    needs: [compile, test, security-scan, build]
+    if: always() && needs.compile.result == 'success' && needs.test.result == 'success' && needs.security-scan.result == 'success' && needs.build.result == 'success'
+
+    steps:
+      - name: All checks passed
+        run: echo "✓ All quality gates passed"

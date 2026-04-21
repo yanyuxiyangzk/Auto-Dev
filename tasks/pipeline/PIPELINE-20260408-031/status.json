@@ -1,0 +1,41 @@
+{
+  "id": "PIPELINE-20260408-031",
+  "requirement": "零代码平台 - 用户管理模块优化：添加用户分组、角色权限管理、审计日志功能",
+  "current_stage": "testing",
+  "stages": {
+    "requirement": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:36:37.328419",
+      "end_time": "2026-04-08T19:36:37.350413",
+      "output": "Requirement stage auto-completed (document exists)"
+    },
+    "design": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:36:37.428076",
+      "end_time": "2026-04-08T19:36:37.444930",
+      "output": "Design stage completed, team prepared: team-PIPELINE-20260408-031"
+    },
+    "development": {
+      "status": "completed",
+      "start_time": "2026-04-08T19:36:37.522181",
+      "end_time": "2026-04-08T19:36:39.343898",
+      "output": "Full team launched for: 需求文档"
+    },
+    "testing": {
+      "status": "in_progress",
+      "start_time": "2026-04-08T19:39:32.804409",
+      "end_time": null,
+      "output": ""
+    },
+    "deployment": {
+      "status": "pending",
+      "start_time": null,
+      "end_time": null,
+      "output": ""
+    }
+  },
+  "created_at": "2026-04-08T19:36:33.351217",
+  "team": null,
+  "violations": [],
+  "test_results": null
+}
